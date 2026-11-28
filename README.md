@@ -31,3 +31,7 @@ A responsive, browser-based tarot learning and reflection app. Built with plain 
 - `index.html` — app structure
 - `style.css` — responsive styling and both themes
 - `app.js` — card data, lessons, navigation, readings, journal, quiz, and local persistence
+
+## Motion & theme layer
+- `magic.css` / `magic.js` add the fonts, day/night toggle (top bar, works on mobile), SVG icons, ambient particles, card shuffle/deal/flip, and page transitions. Both respect `prefers-reduced-motion`.
+- Fonts load from Google Fonts (Cinzel, Cormorant Garamond, Crimson Pro, Caveat) and need an internet connection; serif fallbacks are built in.

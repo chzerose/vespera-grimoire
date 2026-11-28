@@ -1,0 +1,66 @@
+/* ===== VESPERA magic layer: type, theme, motion ===== */
+body{--back-filter:brightness(.92) saturate(1.1);font-family:'Crimson Pro','Cormorant Garamond',Georgia,serif;font-size:18px;line-height:1.7}
+body.light{--back-filter:hue-rotate(52deg) saturate(.8) brightness(1.18)}
+h1{font-family:'Cinzel Decorative','Cormorant Garamond',serif!important;font-size:clamp(32px,5vw,44px)!important;letter-spacing:.02em;line-height:1.15}
+h1 em,.welcome-row em{font-style:italic;background:linear-gradient(100deg,#b99b6a,#f4dfa6,#b99b6a);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+body.light h1 em{background-image:linear-gradient(100deg,#96744c,#d9a0b0,#96744c);-webkit-background-clip:text;background-clip:text}
+h2,h3{font-family:'Cormorant Garamond',serif!important}h2{font-size:clamp(24px,3.2vw,30px)!important}h3{font-size:clamp(20px,2.6vw,24px)!important}
+p,li,label,input,select,textarea,button{font-size:max(16px,1em)}
+.eyebrow,.pill,.side-label,.breadcrumb,.brand-sub,.theme-toggle,small,.count-label{font-family:'Cinzel',serif!important;font-size:13px!important;letter-spacing:.14em}
+.daily-note,.moon-note p,.quote-strip p,.compose-bottom span{font-family:'Caveat',cursive!important;font-size:22px!important;line-height:1.3}
+.brand-name{font-family:'Cinzel Decorative',serif!important}
+/* theme */
+body,.sidebar,.topbar,.hero-card,.daily-card,.quick-card,.modal{transition:background-color .7s,color .7s,border-color .7s}
+body.theme-fade *,body.theme-fade *::before,body.theme-fade *::after{transition:background-color .7s,color .7s,border-color .7s,box-shadow .7s,fill .7s,stroke .7s,filter .7s!important}
+.theme-fab{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle at 35% 30%,rgba(227,201,142,.25),transparent 70%),var(--panel);color:var(--gold);cursor:pointer;position:relative;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(227,201,142,.5);animation:glow 3.5s ease-in-out infinite}
+.theme-fab:hover{transform:scale(1.08) rotate(12deg)}.theme-fab .ic{position:absolute;width:24px;height:24px;transition:transform .7s cubic-bezier(.3,1.4,.4,1),opacity .5s}
+.theme-fab .sun{opacity:0;transform:rotate(-120deg) scale(.3)}body.light .theme-fab .sun{opacity:1;transform:none}body.light .theme-fab .moon{opacity:0;transform:rotate(120deg) scale(.3)}
+.top-actions{display:flex;align-items:center;gap:14px}
+.theme-flash{position:fixed;inset:0;z-index:90;pointer-events:none}
+/* icons */
+.ic svg,.nav-item>span svg,.quick-card>span svg,.brand-mark svg,.rank-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav-item>span,.quick-card>span{display:inline-block;width:24px!important;height:24px;font-size:0!important}.quick-card>span{width:34px!important;height:34px;margin-bottom:6px}
+.brand-mark,.rank-icon,.wax-seal>svg{font-size:0!important}.brand-mark{width:38px;height:38px}.rank-icon{width:38px;height:38px;display:inline-block}
+.nav-item{transition:transform .25s,background-color .3s}.nav-item:hover{transform:translateX(5px)}.nav-item:hover>span{animation:wiggle .6s}
+.quick-card{transition:transform .35s cubic-bezier(.3,1.4,.4,1),box-shadow .35s}.quick-card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 30px rgba(185,155,106,.25)}
+.primary-btn{position:relative;overflow:hidden;transition:transform .25s,box-shadow .3s}.primary-btn:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(227,201,142,.45)}
+.primary-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%)}.primary-btn:hover::after{transform:translateX(120%);transition:transform .7s}
+.wax-seal{animation:glow 4s ease-in-out infinite}
+/* page + list entrances */
+.page.active{animation:pageIn .7s cubic-bezier(.2,.8,.2,1)}
+.page.active>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.card-grid>*,.lesson-list>*,.journal-entries>*,.quick-grid>*{animation:cardIn .7s cubic-bezier(.2,.8,.2,1) both}
+.tarot-art.real{position:relative;transition:transform .18s ease-out,box-shadow .3s;transform-style:preserve-3d;will-change:transform}
+.tarot-art.real::after{content:'';position:absolute;inset:0;border-radius:8px;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.3),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tarot-art.real:hover::after{opacity:1}.tarot-art.real:hover{box-shadow:0 14px 34px rgba(227,201,142,.35)}
+.modal-layout .tarot-art.real{animation:flipIn 1s cubic-bezier(.2,.8,.2,1)}.modal-layout>div:first-child{perspective:900px}
+.mini-tarot{animation:flipIn 1.2s cubic-bezier(.2,.8,.2,1) .3s both}
+/* card flip + shuffle */
+.deck-stage{position:relative;height:300px;display:grid;place-items:center;perspective:1000px;width:100%}
+.deck-stage p{position:absolute;bottom:0;font-family:'Cinzel',serif;font-size:14px;letter-spacing:.2em;animation:pulse 1.2s infinite}
+.deck-card,.fback{background:url(assets/cards/back.webp) center/cover;filter:var(--back-filter);border-radius:8px}
+.deck-card{position:absolute;width:124px;aspect-ratio:300/527;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.drawn-card .flip{width:clamp(140px,24vw,200px);margin:0 auto 10px;perspective:1100px;cursor:pointer;outline-offset:6px}
+.flip-in{position:relative;aspect-ratio:300/527;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+.flip.on .flip-in{transform:rotateY(180deg)}.flip:not(.on):hover .flip-in{transform:rotateY(-12deg) translateY(-8px)}.flip.on:hover .flip-in{transform:rotateY(180deg) translateY(-6px)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.fback{border:2px solid var(--gold)}.ffront{transform:rotateY(180deg)}.ffront .tarot-art{height:100%!important;aspect-ratio:auto!important;box-shadow:none}
+.drawn-card h3,.drawn-card p,.drawn-card .text-button{opacity:0;transform:translateY(8px);transition:opacity .6s .5s,transform .6s .5s}
+.drawn-card.revealed h3,.drawn-card.revealed p,.drawn-card.revealed .text-button{opacity:1;transform:none}
+.drawn-card:not(.revealed) .position::after{content:' · tap to reveal';opacity:.7}
+.spk{position:fixed;width:9px;height:9px;background:#e3c98e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);pointer-events:none;z-index:99;filter:drop-shadow(0 0 4px #e3c98e)}body.light .spk{background:#d98aa0;filter:drop-shadow(0 0 4px #d98aa0)}
+/* ambient */
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.deco{position:fixed;pointer-events:none;z-index:1;transition:opacity 1s}.deco svg{width:100%;height:100%}
+.deco.night{right:2%;top:70px;width:240px;height:180px;opacity:.55}.deco.day{right:0;bottom:0;width:260px;height:260px;opacity:0}
+body.light .deco.night{opacity:0}body.light .deco.day{opacity:.6}.deco.night circle{animation:twinkle 3s infinite alternate}.deco.night circle:nth-child(2n){animation-delay:1.2s}.deco.day ellipse{transform-origin:100% 100%;animation:sway 6s ease-in-out infinite alternate}
+@media(max-width:680px){.deco{display:none}.deck-card{width:96px}}
+@keyframes shimmer{to{background-position:200%}}@keyframes glow{50%{box-shadow:0 0 22px 4px rgba(227,201,142,.35)}}@keyframes wiggle{30%{transform:rotate(-14deg)}70%{transform:rotate(10deg)}}
+@keyframes pageIn{from{opacity:0;filter:blur(6px)}}@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) rotateX(24deg) scale(.94)}}@keyframes flipIn{from{opacity:0;transform:perspective(900px) rotateY(90deg) scale(.8)}}
+@keyframes pulse{50%{opacity:.4}}@keyframes twinkle{to{opacity:.2}}@keyframes sway{to{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+.drawn-cards{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(16px,3vw,32px)}
+.drawn-card{flex:0 0 auto!important;width:clamp(140px,24vw,200px)!important;min-width:0;text-align:center}
+.drawn-card .flip{width:100%;margin-bottom:12px}.drawn-card .position{font-size:13px!important;letter-spacing:.12em;margin-bottom:8px}
+.daily-note,.moon-note p,.quote-strip p{font-size:20px!important}

@@ -21,8 +21,8 @@ A responsive, browser-based tarot learning and reflection app. Built with plain 
 
 ## Notes and next steps
 
-- Card artwork is original symbolic placeholder artwork generated with CSS and Unicode symbols. No copyrighted Rider–Waite–Smith card scans are bundled. The meanings use traditional tarot associations as a learning starting point; interpretation varies by reader and context.
-- This first version stores data locally in the browser. Clearing browser data can erase it. Export/import backup and cloud sync are sensible future additions.
+- Card artwork: your supplied deck (78 cards + card back) is in `assets/cards/`, optimized to WebP and named by card id (`m0`–`m21`, `wands0`–`wands13`, etc.). A missing image falls back to the card back. The meanings use traditional tarot associations as a learning starting point; interpretation varies by reader and context.
+- This first version stores data locally in the browser. Clearing browser data can erase it. Use **Export backup / Restore backup** on the Book of Shadows page to move or protect your data. There is no cloud sync.
 - Tarot is presented as a reflective and educational practice, not a guaranteed prediction or substitute for professional advice.
 - Google Fonts are loaded online; system serif/sans-serif fallbacks are provided if offline.
 

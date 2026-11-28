@@ -1,0 +1,17 @@
+const q=new URLSearchParams(location.search).get('id'),c=byId(q)||cards[0],i=cards.indexOf(c),p=state.profile,T=todayISO();
+document.title=c.name+' — Vespera';$('.breadcrumb b').textContent=c.name.toUpperCase();
+if(!state.studied[c.id]){state.studied[c.id]=T;state.xp+=5;save()}
+const kw=c.keywords.split(/\s*[·,]\s*/).map(s=>s.replace(/^and /,'')),el=cardEl(c),sg=p&&p.birth?sunSign(...p.birth.split('-').slice(1).map(Number)):null;
+const asks=[`Where is “${kw[0]}” already moving in my life right now?`,`What would it look like to welcome “${kw[1]||kw[0]}” this week — and what in me resists?`,c.reflection,'If this card answered a question I have been avoiding, what would that question be?',sg?`How does the ${el} in this card meet the ${sg[3]} in my ${sg[0]} Sun?`:`What does ${el} feel like in my body and mood?`];
+const hist=(state.log||[]).filter(e=>e.cards.some(x=>x.id===c.id)),jn=(state.journal||[]).filter(j=>(j.title+j.body).includes(c.name)),seen=hist.length;
+const prev=cards[(i+77)%78],next=cards[(i+1)%78],fav=()=>state.favorites.includes(c.id);
+$('#card').innerHTML=`<div class="page-heading"><div class="eyebrow">${c.group==='major'?'MAJOR ARCANA · '+c.number:c.suit.toUpperCase()+' · '+c.number.toUpperCase()}</div><h1>${c.name}</h1><p><i>${c.keywords}</i></p></div>
+<div class="chapter"><div class="stickycard"><div class="tarot-art real" style="aspect-ratio:300/527"><img src="assets/cards/${c.id}.webp" alt="${esc(c.name)}"></div><div class="pn"><a href="card.html?id=${prev.id}">← ${prev.name}</a><a href="card.html?id=${next.id}">${next.name} →</a></div></div>
+<div><div class="sec"><h3>Meaning</h3><p><b>Upright.</b> ${c.up}</p><p><b>Reversed.</b> ${c.rev}</p><p class="margin-note">the same card changes with the question you bring ✦</p></div>
+<div class="sec"><h3>In the Cosmos</h3><div class="kv">${cardCorr(c).map(r=>`<b>${r[0]}</b><span>${r[1]}</span>`).join('')}</div><p><a class="text-button" href="cosmos.html">Explore the Cosmos →</a></p></div>
+<div class="sec"><h3>Ask this card</h3>${asks.map(a=>`<p>✦ ${a}</p>`).join('')}</div>
+<div class="sec"><h3>Your history with ${c.name}</h3><p>${seen?`It has appeared in ${seen} of your saved reading${seen>1?'s':''}.`:'It has not appeared in a saved reading yet.'}</p>${hist.map(e=>`<p><small>${e.iso}</small> “${esc(e.q)}” — ${e.cards.find(x=>x.id===c.id).rev?'reversed':'upright'}${e.outcome?`<br><i>Outcome:</i> ${esc(e.outcome)}`:''}</p>`).join('')}${jn.length?`<p>Mentioned in ${jn.length} journal entr${jn.length>1?'ies':'y'}.</p>`:''}</div>
+<div class="sec"><h3>Your notes &amp; mastery</h3><label>How is your understanding of this card changing?</label><textarea id="note" rows="5">${esc(state.notes[c.id]||'')}</textarea><div class="row"><select id="mast">${['New to me','Learning','Familiar','Mastered'].map((m,k)=>`<option value="${k}"${(state.mastery[c.id]||0)==k?' selected':''}>${m}</option>`).join('')}</select><button class="primary-btn" id="fav">${fav()?'★ Favorite':'☆ Add to favorites'}</button><span id="ok"></span></div></div></div></div>`;
+let t;$('#note').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{state.notes[c.id]=e.target.value;save();$('#ok').textContent='Saved ✧'},400)};
+$('#mast').onchange=e=>{state.mastery[c.id]=+e.target.value;save();$('#ok').textContent='Saved ✧'};
+$('#fav').onclick=()=>{const f=state.favorites.indexOf(c.id);f<0?state.favorites.push(c.id):state.favorites.splice(f,1);save();$('#fav').textContent=fav()?'★ Favorite':'☆ Add to favorites'};

@@ -7,7 +7,7 @@ library:S('<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 8l1.200
 reading:S('<circle cx="12" cy="10" r="7"/><path d="M7 21h10M8.500 17.500 7.500 21M15.500 17.500l1 3.500M9 8c1-1.500 2.500-2 4-1.500"/>'),
 journal:S('<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M10 8h5M10 12h5"/>'),
 trials:S('<path d="M7 3h10M7 21h10M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9"/>'),
-star:S('<path d="M12 3l2.300 5.700 6.200.5-4.700 4 1.500 6L12 16l-5.300 3.200 1.500-6-4.700-4 6.200-.5z"/>'),
+profile:S('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7"/>'),cosmos:S('<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/>'),star:S('<path d="M12 3l2.300 5.700 6.200.5-4.700 4 1.500 6L12 16l-5.300 3.200 1.500-6-4.700-4 6.200-.5z"/>'),
 sun:S('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/>')};
 const put=(el,k)=>{if(el)el.innerHTML=IC[k]};
 $$('.nav-item').forEach(b=>put(b.querySelector('span'),b.dataset.page));
@@ -56,7 +56,7 @@ document.head.insertAdjacentHTML('beforeend','<style>'+Array.from({length:24},(_
 function sparkle(el){if(rm)return;const r=el.getBoundingClientRect();for(let i=0;i<18;i++){const s=document.createElement('i');s.className='spk';s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';document.body.appendChild(s);const a=rnd()*6.28,d=60+rnd()*90;
  s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(0)`,opacity:0}],{duration:900+rnd()*600,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>s.remove()}}
 function reveal(f){if(f.classList.contains('on'))return;f.classList.add('on');f.closest('.drawn-card').classList.add('revealed');setTimeout(()=>sparkle(f),450)}
-const dc=$('#drawCards'),orig=dc.onclick,label=dc.textContent;
+if($('#drawCards')){const dc=$('#drawCards'),orig=dc.onclick,label=dc.textContent;
 const all=document.createElement('button');all.className='primary-btn';all.textContent='Reveal all';all.hidden=true;dc.after(all);
 all.onclick=async()=>{for(const f of $$('#drawnCards .flip')){reveal(f);await sleep(550)}};
 dc.onclick=async()=>{dc.disabled=true;all.hidden=true;dc.textContent='Shuffling…';const box=$('#drawnCards');
@@ -71,4 +71,13 @@ dc.onclick=async()=>{dc.disabled=true;all.hidden=true;dc.textContent='Shuffling�
   f.onclick=()=>reveal(f);f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal(f)}};
   if(!rm)el.animate([{transform:'translate(0,-140px) scale(.5) rotate(-12deg)',opacity:0},{transform:'none',opacity:1}],{duration:800,delay:i*260,easing:'cubic-bezier(.2,.9,.3,1.15)',fill:'backwards'})});
  all.hidden=cards.length<2};
+}})();
+(()=>{ // index extras: structured questions, profile links, chapter links
+const sr=$('#saveReading');if(sr){const o=sr.onclick;sr.onclick=()=>{if(currentDraw.length){state.log=state.log||[];state.log.unshift({id:Date.now(),iso:new Date().toISOString().slice(0,10),q:$('#readingQuestion').value.trim()||'A general reflection',thought:$('#readingThought').value.trim(),cards:currentDraw.map(c=>({id:c.id,rev:!!c.reversed}))})}o()}}
+if($('#dailyName')){const p=state.profile,c=cards.find(x=>x.id===state.dailyId);
+ if(c){state.dailyLog=state.dailyLog||{};state.dailyLog[new Date().toISOString().slice(0,10)]=c.id;save();
+  $('.daily-note').insertAdjacentHTML('afterend','<div class="daily-link">'+linkLines(c,p,moon()).slice(0,2).map(x=>'<p>✦ '+x+'</p>').join('')+(p&&p.birth?'':'<a class="text-button" href="profile.html">Add your birth date to link this card to your chart →</a>')+'</div>')}
+ if(p&&p.name){const e=$('.welcome-row h1 em');if(e)e.textContent=p.name+'.';$('.avatar').textContent=p.name[0].toUpperCase()}
+ $('.avatar').onclick=()=>location.href='profile.html'}
+const mc=$('#modalContent');if(mc)new MutationObserver(()=>{const h=mc.querySelector('h2');if(!h||mc.querySelector('.chap'))return;const c=cards.find(x=>x.name===h.textContent);if(c)h.insertAdjacentHTML('afterend','<a class="primary-btn chap" href="card.html?id='+c.id+'">Open full chapter →</a>')}).observe(mc,{childList:true});
 })();

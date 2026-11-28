@@ -35,3 +35,8 @@ A responsive, browser-based tarot learning and reflection app. Built with plain 
 ## Motion & theme layer
 - `magic.css` / `magic.js` add the fonts, day/night toggle (top bar, works on mobile), SVG icons, ambient particles, card shuffle/deal/flip, and page transitions. Both respect `prefers-reduced-motion`.
 - Fonts load from Google Fonts (Cinzel, Cormorant Garamond, Crimson Pro, Caveat) and need an internet connection; serif fallbacks are built in.
+
+## Pages
+- `index.html` — sanctuary (home, lessons, archives, reading room, journal, trials) · `profile.html` — name, birth date, Birth/Soul/Year cards, Daily Omen linked to your chart, Book of Questions · `cosmos.html` — moon, zodiac, planets, elements, numbers · `card.html?id=…` — a full chapter for each of the 78 cards.
+- Shared code: `cards-data.js` (cards, lessons, ranks), `cosmos-data.js` (correspondences, moon, birth-card maths), `core.js` + `shell.js` (state and layout for the extra pages).
+- Birth/Soul/Year cards use Mary K. Greer's numerology method; zodiac and planet correspondences follow the Golden Dawn tradition with modern outer planets. Moon phase is computed from the date, and the drawing is approximate.

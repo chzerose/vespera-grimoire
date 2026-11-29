@@ -9,7 +9,7 @@ journal:S('<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18
 trials:S('<path d="M7 3h10M7 21h10M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9"/>'),
 profile:S('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7"/>'),cosmos:S('<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/>'),star:S('<path d="M12 3l2.300 5.700 6.200.5-4.700 4 1.500 6L12 16l-5.300 3.200 1.500-6-4.700-4 6.200-.5z"/>'),
 sun:S('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/>')};
-const put=(el,k)=>{if(el)el.innerHTML=IC[k]};
+IC.room=IC.star;const put=(el,k)=>{if(el)el.innerHTML=IC[k]};
 $$('.nav-item').forEach(b=>put(b.querySelector('span'),b.dataset.page));
 $$('.quick-card').forEach(b=>put(b.querySelector('span'),{reading:'reading',library:'library',journal:'journal',trials:'trials'}[b.dataset.go]));
 put($('.brand-mark'),'home');put($('.rank-icon'),'star');put($('.moon-note>span'),'home');

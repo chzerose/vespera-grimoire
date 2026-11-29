@@ -40,3 +40,6 @@ A responsive, browser-based tarot learning and reflection app. Built with plain 
 - `index.html` — sanctuary (home, lessons, archives, reading room, journal, trials) · `profile.html` — name, birth date, Birth/Soul/Year cards, Daily Omen linked to your chart, Book of Questions · `cosmos.html` — moon, zodiac, planets, elements, numbers · `card.html?id=…` — a full chapter for each of the 78 cards.
 - Shared code: `cards-data.js` (cards, lessons, ranks), `cosmos-data.js` (correspondences, moon, birth-card maths), `core.js` + `shell.js` (state and layout for the extra pages).
 - Birth/Soul/Year cards use Mary K. Greer's numerology method; zodiac and planet correspondences follow the Golden Dawn tradition with modern outer planets. Moon phase is computed from the date, and the drawing is approximate.
+
+## The Practice Room (`room.html`)
+12 fictional clients, 7 spreads (one-card to Celtic Cross), a real Fisher–Yates shuffle (crypto-random) with riffle and cut animations, face-down draws, interpret-before-reveal, spread synthesis, a final reading, a heuristic evaluation across 8 categories, client replies, one clarifier, history and a Mistake Journal. Feedback is rule-based and local — no AI or API. `grimoire.js` is a hook: `GRIM[cardId]={love,career,money,growth,shadow,advice,mistakes}` entries appear in the reference panel automatically.

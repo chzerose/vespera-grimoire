@@ -9,9 +9,9 @@ journal:S('<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18
 trials:S('<path d="M7 3h10M7 21h10M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9"/>'),
 profile:S('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7"/>'),cosmos:S('<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/>'),star:S('<path d="M12 3l2.300 5.700 6.200.5-4.700 4 1.500 6L12 16l-5.300 3.200 1.500-6-4.700-4 6.200-.5z"/>'),
 sun:S('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/>')};
-IC.room=IC.star;const put=(el,k)=>{if(el)el.innerHTML=IC[k]};
+const put=(el,k)=>{if(el)el.innerHTML=IC[k]};
 $$('.nav-item').forEach(b=>put(b.querySelector('span'),b.dataset.page));
-$$('.quick-card').forEach(b=>put(b.querySelector('span'),{reading:'reading',library:'library',journal:'journal',trials:'trials'}[b.dataset.go]));
+$$('.quick-card').forEach(b=>put(b.querySelector('span'),{reading:'reading',library:'library',trials:'trials','reading-room.html':'reading','profile.html':'profile'}[b.dataset.go||b.getAttribute('href')]));
 put($('.brand-mark'),'home');put($('.rank-icon'),'star');put($('.moon-note>span'),'home');
 const ws=$('.wax-seal');if(ws){ws.firstChild.textContent='';ws.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg>')}
 // decorations (constellation by night, vine by day)
@@ -52,28 +52,8 @@ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||rm)retur
  a.style.setProperty('--mx',px*100+'%');a.style.setProperty('--my',py*100+'%');a.style.transform=`perspective(700px) rotateY(${(px-.5)*16}deg) rotateX(${(.5-py)*16}deg) scale(1.05)`});
 // stagger
 document.head.insertAdjacentHTML('beforeend','<style>'+Array.from({length:24},(_,i)=>`.card-grid>:nth-child(${i+1}),.lesson-list>:nth-child(${i+1}),.journal-entries>:nth-child(${i+1}),.quick-grid>:nth-child(${i+1}){animation-delay:${i*45}ms}`).join('')+Array.from({length:8},(_,i)=>`.page.active>:nth-child(${i+1}){animation-delay:${i*90}ms}`).join('')+'</style>');
-// reading room: shuffle, deal, flip
-function sparkle(el){if(rm)return;const r=el.getBoundingClientRect();for(let i=0;i<18;i++){const s=document.createElement('i');s.className='spk';s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';document.body.appendChild(s);const a=rnd()*6.28,d=60+rnd()*90;
- s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(0)`,opacity:0}],{duration:900+rnd()*600,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>s.remove()}}
-function reveal(f){if(f.classList.contains('on'))return;f.classList.add('on');f.closest('.drawn-card').classList.add('revealed');setTimeout(()=>sparkle(f),450)}
-if($('#drawCards')){const dc=$('#drawCards'),orig=dc.onclick,label=dc.textContent;
-const all=document.createElement('button');all.className='primary-btn';all.textContent='Reveal all';all.hidden=true;dc.after(all);
-all.onclick=async()=>{for(const f of $$('#drawnCards .flip')){reveal(f);await sleep(550)}};
-dc.onclick=async()=>{dc.disabled=true;all.hidden=true;dc.textContent='Shuffling…';const box=$('#drawnCards');
- if(!rm){box.innerHTML='<div class="deck-stage"><p>THE DECK STIRS…</p></div>';const st=box.firstChild,n=12;
-  for(let i=0;i<n;i++){const c=document.createElement('div'),s=i%2?1:-1;c.className='deck-card';c.style.zIndex=i;st.appendChild(c);
-   c.animate([{transform:`translate(0,${-i*1.5}px)`},{transform:`translate(${s*95}px,${-i*1.5}px) rotate(${s*8}deg)`,offset:.3},{transform:`translate(${s*95}px,${-i*1.5}px) rotate(${s*8}deg)`,offset:.4},{transform:`translate(${s*-4}px,${-(n-i)*1.5}px) rotate(0)`,offset:.75},{transform:`translate(0,${-(n-i)*1.5}px)`}],{duration:1900,delay:i*35,iterations:1,easing:'ease-in-out',fill:'both'})}
-  await sleep(2300)}
- orig();dc.disabled=false;dc.textContent=label;
- const cards=$$('#drawnCards .drawn-card');cards.forEach((el,i)=>{const c=currentDraw[i],a=el.querySelector('.tarot-art');if(!c||!a)return;
-  const f=document.createElement('div');f.className='flip';f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Reveal card '+(i+1));
-  f.innerHTML='<div class="flip-in"><div class="face fback"></div><div class="face ffront"></div></div>';a.replaceWith(f);f.querySelector('.ffront').appendChild(a);
-  f.onclick=()=>reveal(f);f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal(f)}};
-  if(!rm)el.animate([{transform:'translate(0,-140px) scale(.5) rotate(-12deg)',opacity:0},{transform:'none',opacity:1}],{duration:800,delay:i*260,easing:'cubic-bezier(.2,.9,.3,1.15)',fill:'backwards'})});
- all.hidden=cards.length<2};
-}})();
+})();
 (()=>{ // index extras: structured questions, profile links, chapter links
-const sr=$('#saveReading');if(sr){const o=sr.onclick;sr.onclick=()=>{if(currentDraw.length){state.log=state.log||[];state.log.unshift({id:Date.now(),iso:new Date().toISOString().slice(0,10),q:$('#readingQuestion').value.trim()||'A general reflection',thought:$('#readingThought').value.trim(),cards:currentDraw.map(c=>({id:c.id,rev:!!c.reversed}))})}o()}}
 if($('#dailyName')){const p=state.profile,c=cards.find(x=>x.id===state.dailyId);
  if(c){state.dailyLog=state.dailyLog||{};state.dailyLog[new Date().toISOString().slice(0,10)]=c.id;save();
   $('.daily-note').insertAdjacentHTML('afterend','<div class="daily-link">'+linkLines(c,p,moon()).slice(0,2).map(x=>'<p>✦ '+x+'</p>').join('')+(p&&p.birth?'':'<a class="text-button" href="profile.html">Add your birth date to link this card to your chart →</a>')+'</div>')}

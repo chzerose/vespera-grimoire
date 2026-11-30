@@ -41,5 +41,11 @@ A responsive, browser-based tarot learning and reflection app. Built with plain 
 - Shared code: `cards-data.js` (cards, lessons, ranks), `cosmos-data.js` (correspondences, moon, birth-card maths), `core.js` + `shell.js` (state and layout for the extra pages).
 - Birth/Soul/Year cards use Mary K. Greer's numerology method; zodiac and planet correspondences follow the Golden Dawn tradition with modern outer planets. Moon phase is computed from the date, and the drawing is approximate.
 
-## The Practice Room (`room.html`)
+## The Reading Room (`reading-room.html`)
 12 fictional clients, 7 spreads (one-card to Celtic Cross), a real Fisher–Yates shuffle (crypto-random) with riffle and cut animations, face-down draws, interpret-before-reveal, spread synthesis, a final reading, a heuristic evaluation across 8 categories, client replies, one clarifier, history and a Mistake Journal. Feedback is rule-based and local — no AI or API. `grimoire.js` is a hook: `GRIM[cardId]={love,career,money,growth,shadow,advice,mistakes}` entries appear in the reference panel automatically.
+
+## Structure notes
+- **One shell for every page:** `shell.js` builds the sidebar, top bar and footer. To change navigation, edit the `N` list in `shell.js` only. Pages contain just their own `<section class="page">`.
+- Book of Shadows and the original one-card Reading Room were removed. Backup & restore now lives on the Profile page; the question log (Book of Questions) is on Profile; card notes live on each card chapter.
+- `familiar.js` (Nox) and `magic.js` (theme, particles, icons) load on every page.
+- `grimoire.js` holds the Vespera grimoire text (all 78 cards). Entries override the built-in card text everywhere automatically.

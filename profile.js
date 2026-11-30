@@ -17,3 +17,6 @@ function render(){const p=P(),m=moon();let h='';
  $$('[data-q]').forEach(t=>t.onchange=()=>{state.log[+t.dataset.q].outcome=t.value;save()});
  $$('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Remove this question from the book?')){state.log.splice(+b.dataset.del,1);save();render()}})}
 render();
+
+$('#exportBtn').onclick=()=>{const b=new Blob([JSON.stringify({app:'vespera',exported:new Date().toISOString(),state},null,1)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='vespera-backup-'+todayISO()+'.json';a.click();URL.revokeObjectURL(u)};
+$('#importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.app!=='vespera'||!d.state||typeof d.state!=='object')throw 0;if(!confirm('Replace the data in this browser with this backup?'))return;localStorage.setItem('vespera-state',JSON.stringify(d.state));location.reload()}catch{alert('That file is not a valid Vespera backup.')}};r.readAsText(f)};

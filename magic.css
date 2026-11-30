@@ -95,3 +95,4 @@ body.light .deco.night{opacity:0}body.light .deco.day{opacity:.6}.deco.night cir
 details{margin:10px 0}summary{cursor:pointer;font-family:'Cinzel',serif;font-size:14px;letter-spacing:.08em;color:var(--gold);padding:6px 0}.ref{border-color:var(--gold)}
 .slot.x.blocked{pointer-events:none}
 .slot.x small{display:none}
+a.quick-card{text-decoration:none;color:inherit;display:block;text-align:left}

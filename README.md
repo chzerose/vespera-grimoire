@@ -49,3 +49,9 @@ A responsive, browser-based tarot learning and reflection app. Built with plain 
 - Book of Shadows and the original one-card Reading Room were removed. Backup & restore now lives on the Profile page; the question log (Book of Questions) is on Profile; card notes live on each card chapter.
 - `familiar.js` (Nox) and `magic.js` (theme, particles, icons) load on every page.
 - `grimoire.js` holds the Vespera grimoire text (all 78 cards). Entries override the built-in card text everywhere automatically.
+
+## The Academy (`academy.html`, `lesson.html`)
+- `academy-data.js` holds the curriculum (103 lessons across Chapters I–VI) and the quiz generator. Card lessons and quizzes are built from the grimoire text (`GRIM`), so each of the 78 cards has a lesson, and every attempt gets freshly randomized questions.
+- Rules: every lesson ends in a 5–10 question quiz (multiple choice, true/false, matching, card recognition, scenarios, comparisons); 80% passes; unlimited retries; explanations after every answer. A lesson is complete only when its quiz is passed. First pass awards XP (25, +10 for a perfect score).
+- Missed questions go to the Mistake Journal (on the Academy page) with an explanation, and can be practised; correct answers clear them.
+- Chapters V (Becoming a Reader) and VI (Advanced Practice) are included, with the grimoire's 40 gradable practice questions as a quiz bank (10 drawn per attempt).
